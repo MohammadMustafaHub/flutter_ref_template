@@ -24,7 +24,7 @@ class AboutRoute extends _i3.PageRouteInfo<void> {
   static _i3.PageInfo page = _i3.PageInfo(
     name,
     builder: (data) {
-      return _i1.AboutScreen();
+      return const _i1.AboutScreen();
     },
   );
 }
@@ -40,7 +40,7 @@ class HomeRoute extends _i3.PageRouteInfo<void> {
   static _i3.PageInfo page = _i3.PageInfo(
     name,
     builder: (data) {
-      return _i2.HomeScreen();
+      return const _i2.HomeScreen();
     },
   );
 }

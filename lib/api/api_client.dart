@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter_tmp/api/interceptors/refresh_interceptor.dart';
 
 const appUrl = String.fromEnvironment(
   'BACKEND_URL',
@@ -38,6 +39,8 @@ class AppClient {
         responseHeader: true,
       ),
     );
+
+    // _dio.interceptors.add(RefreshInterceptor());
   }
 
   Dio get dio => _dio;
