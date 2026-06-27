@@ -9,18 +9,19 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'package:auto_route/auto_route.dart' as _i2;
-import 'package:flutter_tmp/router/app_router.dart' as _i1;
+import 'package:auto_route/auto_route.dart' as _i3;
+import 'package:flutter_tmp/screens/about_screen.dart' as _i1;
+import 'package:flutter_tmp/screens/home_screen.dart' as _i2;
 
 /// generated route for
 /// [_i1.AboutScreen]
-class AboutRoute extends _i2.PageRouteInfo<void> {
-  const AboutRoute({List<_i2.PageRouteInfo>? children})
+class AboutRoute extends _i3.PageRouteInfo<void> {
+  const AboutRoute({List<_i3.PageRouteInfo>? children})
     : super(AboutRoute.name, initialChildren: children);
 
   static const String name = 'AboutRoute';
 
-  static _i2.PageInfo page = _i2.PageInfo(
+  static _i3.PageInfo page = _i3.PageInfo(
     name,
     builder: (data) {
       return _i1.AboutScreen();
@@ -29,17 +30,17 @@ class AboutRoute extends _i2.PageRouteInfo<void> {
 }
 
 /// generated route for
-/// [_i1.HomeScreen]
-class HomeRoute extends _i2.PageRouteInfo<void> {
-  const HomeRoute({List<_i2.PageRouteInfo>? children})
+/// [_i2.HomeScreen]
+class HomeRoute extends _i3.PageRouteInfo<void> {
+  const HomeRoute({List<_i3.PageRouteInfo>? children})
     : super(HomeRoute.name, initialChildren: children);
 
   static const String name = 'HomeRoute';
 
-  static _i2.PageInfo page = _i2.PageInfo(
+  static _i3.PageInfo page = _i3.PageInfo(
     name,
     builder: (data) {
-      return _i1.HomeScreen();
+      return _i2.HomeScreen();
     },
   );
 }
