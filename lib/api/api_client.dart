@@ -1,6 +1,9 @@
 import 'package:dio/dio.dart';
 
-const appUrl = 'http://localhost:8080';
+const appUrl = String.fromEnvironment(
+  'BACKEND_URL',
+  defaultValue: 'http://10.0.2.2:8080',
+);
 
 class AppClient {
   static final AppClient _instance = AppClient._internal();
@@ -39,4 +42,3 @@ class AppClient {
 
   Dio get dio => _dio;
 }
-
