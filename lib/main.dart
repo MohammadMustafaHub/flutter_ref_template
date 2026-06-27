@@ -1,18 +1,22 @@
 import 'package:flutter/material.dart';
 
+import 'router/app_router.dart';
+
 void main() {
   runApp(App());
 }
 
 class App extends StatelessWidget {
-  const App({super.key});
+  App({super.key});
+
+  final _appRouter = AppRouter();
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MaterialApp.router(
       title: 'Flutter Demo',
       theme: ThemeData(primarySwatch: Colors.blue),
-      home: Scaffold(body: Center(child: Text('hello'))),
+      routerConfig: _appRouter.config(),
     );
   }
 }
