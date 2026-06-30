@@ -1,22 +1,34 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_tmp/notifiers/cubit_notifier.dart';
+import 'package:flutter_tmp/router/auth_gaurd.dart';
+import 'package:flutter_tmp/states/user/user_cubit.dart';
 
 import 'router/app_router.dart';
 
 void main() {
-  runApp(App());
+  var userCubit = UserCubit(Initial())..fetchUser();
+
+  final appRouter = AppRouter(authGuard: AuthGuard(auth: userCubit));
+  runApp(App(userCubit: userCubit, router: appRouter));
 }
 
 class App extends StatelessWidget {
-  App({super.key});
-
-  final _appRouter = AppRouter();
+  App({super.key, required this.router, required this.userCubit});
+  final AppRouter router;
+  final UserCubit userCubit;
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(
-      title: 'Flutter Demo',
-      theme: ThemeData(primarySwatch: Colors.blue),
-      routerConfig: _appRouter.config(),
+    return BlocProvider.value(
+      value: userCubit,
+      child: MaterialApp.router(
+        title: 'Flutter Demo',
+        theme: ThemeData(primarySwatch: Colors.blue),
+        routerConfig: router.config(
+          reevaluateListenable: CubitListenable(userCubit.stream),
+        ),
+      ),
     );
   }
 }
