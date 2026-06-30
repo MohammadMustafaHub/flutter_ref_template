@@ -1,36 +1,36 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_tmp/services/auth/auth_repository.dart';
 
 class UserCubit extends Cubit<UserState> {
-  UserCubit(super.initialState);
+  UserCubit(super.initialState, {required this.authRepository});
+
+  final AuthRepository authRepository;
 
   Future<void> fetchUser() async {
     emit(Loading());
-    try {
-      await Future.delayed(const Duration(seconds: 1));
-      emit(Unauthenticated());
-    } catch (e) {
-      emit(FailedToLoad());
-    }
+    final result = await authRepository.fetchUser();
+    result.when(
+      ok: (_) => emit(Unauthenticated()),
+      err: (_) => emit(FailedToLoad()),
+    );
   }
 
   Future<void> login() async {
     emit(Loading());
-    try {
-      await Future.delayed(const Duration(seconds: 1));
-      emit(Authenticated());
-    } catch (e) {
-      emit(FailedToLoad());
-    }
+    final result = await authRepository.login();
+    result.when(
+      ok: (_) => emit(Authenticated()),
+      err: (_) => emit(FailedToLoad()),
+    );
   }
 
   Future<void> confirm(String code) async {
     emit(Loading());
-    try {
-      await Future.delayed(const Duration(seconds: 1));
-      emit(Authenticated());
-    } catch (e) {
-      emit(FailedToLoad());
-    }
+    final result = await authRepository.confirm(code);
+    result.when(
+      ok: (_) => emit(Authenticated()),
+      err: (_) => emit(FailedToLoad()),
+    );
   }
 }
 
